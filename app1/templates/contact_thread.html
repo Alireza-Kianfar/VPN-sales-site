@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversation - {{ thread.subject }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    .chat-bg { background-image: radial-gradient(ellipse at top left, rgba(99,102,241,.15), transparent 40%), radial-gradient(ellipse at bottom right, rgba(168,85,247,.15), transparent 40%); }
+  </style>
+  </head>
+<body class="chat-bg text-gray-800 font-sans">
+  <main class="container mx-auto px-4 md:px-6 py-10 md:py-12 max-w-3xl">
+    <!-- Header -->
+    <div class="mb-4 md:mb-6 flex items-center justify-between">
+      <a href="{% url 'contact' %}" class="inline-flex items-center gap-2 text-gray-700 hover:text-indigo-600">
+        <i data-feather="arrow-left"></i><span>New ticket</span>
+      </a>
+      <div class="text-sm text-gray-500">Ticket: {{ thread.token }}</div>
+    </div>
+
+    <!-- Chat Card -->
+    <div class="bg-white/90 backdrop-blur rounded-2xl shadow-xl p-5 md:p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center">TB</div>
+        <div>
+          <div class="font-semibold">{{ thread.subject }}</div>
+          <div class="text-xs text-gray-500">{{ thread.name }} • {{ thread.email }}</div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="space-y-3">
+        {% for m in messages %}
+          {% if m.sender == 'admin' %}
+            <div class="flex justify-start">
+              <div class="max-w-[80%] rounded-2xl rounded-tl-md bg-indigo-50 border border-indigo-200 p-3">
+                <div class="text-xs text-gray-500 mb-1">Admin • {{ m.created_at }}</div>
+                <div class="text-sm text-gray-800">{{ m.message|linebreaks }}</div>
+              </div>
+            </div>
+          {% else %}
+            <div class="flex justify-end">
+              <div class="max-w-[80%] rounded-2xl rounded-tr-md bg-gray-900 text-white p-3">
+                <div class="text-xs text-white/70 mb-1">You • {{ m.created_at }}</div>
+                <div class="text-sm">{{ m.message|linebreaks }}</div>
+              </div>
+            </div>
+          {% endif %}
+        {% empty %}
+          <p class="text-gray-500">No messages yet.</p>
+        {% endfor %}
+      </div>
+
+      <!-- Composer -->
+      <form method="post" class="mt-5">
+        {% csrf_token %}
+        <div class="flex items-center gap-2">
+          <textarea name="message" rows="2" class="flex-1 rounded-xl border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 px-3 py-2" placeholder="Write a reply..."></textarea>
+          <button class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 text-white px-4 py-2 font-semibold shadow hover:bg-indigo-700"><i data-feather='send'></i>Send</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script>feather.replace();</script>
+</body>
+</html>
+

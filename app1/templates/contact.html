@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Create Ticket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    .gradient-bg { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .floating-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="gradient-bg text-gray-800 font-sans">
+  
+  <!-- Floating Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-24 left-10 w-14 h-14 bg-white/10 rounded-full floating-animation"></div>
+    <div class="absolute top-48 right-24 w-10 h-10 bg-white/10 rounded-full floating-animation" style="animation-delay: -2s;"></div>
+    <div class="absolute bottom-48 left-24 w-8 h-8 bg-white/10 rounded-full floating-animation" style="animation-delay: -4s;"></div>
+    <div class="absolute bottom-24 right-10 w-16 h-16 bg-white/10 rounded-full floating-animation" style="animation-delay: -1s;"></div>
+  </div>
+
+  <main class="relative z-10 flex items-center justify-center min-h-screen px-4 py-10">
+    <div class="w-full max-w-xl">
+      
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-6" data-aos="fade-down">
+        <a href="{% url 'home' %}" class="inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <i data-feather="arrow-left"></i><span class="text-sm font-medium">Back to Home</span>
+        </a>
+        <div class="inline-flex items-center justify-center w-14 h-14 bg-white/20 rounded-full">
+          <i data-feather="message-circle" class="w-7 h-7 text-white"></i>
+        </div>
+      </div>
+      <div class="text-center mb-8" data-aos="fade-down" data-aos-delay="100">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-2">Create Support Ticket</h1>
+        <p class="text-base text-white/85">Send us a message and we'll get back to you within 24 hours.</p>
+      </div>
+
+      <!-- Messages -->
+      {% if messages %}
+        <div class="space-y-3 mb-8" data-aos="fade-up">
+          {% for m in messages %}
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-3 {% if m.tags == 'error' %}border-red-200 bg-red-50/80{% else %}border-green-200 bg-green-50/80{% endif %}">
+              <i data-feather="{% if m.tags == 'error' %}alert-circle{% else %}check-circle{% endif %}" class="w-5 h-5 {% if m.tags == 'error' %}text-red-600{% else %}text-green-600{% endif %}"></i>
+              <span class="{% if m.tags == 'error' %}text-red-800{% else %}text-green-800{% endif %}">{{ m }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Ticket Form -->
+      <div class="glass-card rounded-2xl shadow-xl p-6 md:p-7" data-aos="fade-up" data-aos-delay="150">
+        <!-- Quick access to previous messages -->
+
+
+        <form method="post" action="{% url 'contact' %}" class="space-y-5">
+          {% csrf_token %}
+          
+          <!-- Name Field -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">Full Name *</label>
+            <div class="relative">
+              <i data-feather="user" class="absolute left-3.5 top-3.5 w-5 h-5 text-gray-400"></i>
+              <input 
+                name="name" 
+                type="text" 
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all duration-200 bg-white/90" 
+                placeholder="Enter your full name" 
+                required 
+              />
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">Email Address *</label>
+            <div class="relative">
+              <i data-feather="mail" class="absolute left-3.5 top-3.5 w-5 h-5 text-gray-400"></i>
+              <input 
+                name="email" 
+                type="email" 
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all duration-200 bg-white/90" 
+                placeholder="your.email@example.com" 
+                required 
+              />
+            </div>
+          </div>
+
+          <!-- Subject Field -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">Subject</label>
+            <div class="relative">
+              <i data-feather="tag" class="absolute left-3.5 top-3.5 w-5 h-5 text-gray-400"></i>
+              <input 
+                name="subject" 
+                type="text" 
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all duration-200 bg-white/90" 
+                placeholder="Brief description of your issue" 
+              />
+            </div>
+          </div>
+
+          <!-- Message Field -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">Message *</label>
+            <div class="relative">
+              <i data-feather="edit-3" class="absolute left-3.5 top-3.5 w-5 h-5 text-gray-400"></i>
+              <textarea 
+                name="message" 
+                rows="5" 
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all duration-200 bg-white/90 resize-none" 
+                placeholder="Describe your issue or question in detail..." 
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button 
+              type="submit" 
+              class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <i data-feather="send" class="w-5 h-5"></i>
+              <span>Create Support Ticket</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Continue Conversation -->
+        <div class="mt-4">
+          <label class="block text-xs font-semibold text-gray-700 mb-2">Continue a previous conversation</label>
+          <div class="flex items-center gap-2">
+            <input id="ticketToken" type="text" placeholder="Paste your ticket token"
+                   class="flex-1 rounded-lg border border-gray-300 bg-white/90 px-3 py-2 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            <button id="viewThreadBtn" type="button"
+                    class="inline-flex items-center gap-2 rounded-lg bg-gray-900 text-white px-4 py-2 hover:bg-black">
+              <i data-feather="external-link"></i>
+              Open
+            </button>
+          </div>
+        </div>
+
+        <!-- View Previous Messages -->
+        
+
+        <!-- Back Link -->
+        <div class="mt-5 text-center">
+          <a 
+            href="{% url 'home' %}" 
+            class="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors duration-200"
+          >
+            <i data-feather="arrow-left" class="w-4 h-4 text-black"></i>
+            <span class="text-black">Back to Home</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Features (compact) -->
+      <div class="mt-8 grid md:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="250">
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-indigo-100 rounded-full mb-3">
+            <i data-feather="clock" class="w-5 h-5 text-indigo-600"></i>
+          </div>
+          <h3 class="font-semibold text-black mb-1 text-sm">24h Response</h3>
+          <p class="text-xs text-black/80">We reply within 24 hours</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-green-100 rounded-full mb-3">
+            <i data-feather="shield" class="w-5 h-5 text-green-600"></i>
+          </div>
+          <h3 class="font-semibold text-black mb-1 text-sm">Secure & Private</h3>
+          <p class="text-xs text-black/80">Your data is protected</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-purple-100 rounded-full mb-3">
+            <i data-feather="users" class="w-5 h-5 text-purple-600"></i>
+          </div>
+          <h3 class="font-semibold text-black mb-1 text-sm">Expert Support</h3>
+          <p class="text-xs text-black/80">We're here to help</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic'
+    });
+    feather.replace();
+    // Open thread by token
+    const btn = document.getElementById('viewThreadBtn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const t = document.getElementById('ticketToken');
+        const token = t && t.value.trim();
+        if (token) {
+          window.location.href = `/contact/thread/${token}/`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

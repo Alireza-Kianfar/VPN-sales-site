@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunnel Beauty - V2Ray Plans</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans relative">
+
+  <!-- Header -->
+  <header class="fixed w-full z-50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-b border-white/40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">
+        <a href="{% url 'home' %}" class="hover:opacity-80">Tunnel Beauty</a>
+      </h1>
+      <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+        <a href="{% url 'plans' %}#plans" class="hover:text-indigo-600">Plans</a>
+        <a href="#features" class="hover:text-indigo-600">Features</a>
+        <a href="#testimonials" class="hover:text-indigo-600">Testimonials</a>
+        <a href="#faq" class="hover:text-indigo-600">FAQ</a>
+        <a href="{% url 'contact' %}" class="hover:text-indigo-600">Contact</a>
+      </nav>
+      <a href="{% url 'plans' %}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700">Browse Plans</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pt-36 pb-24 text-center bg-gradient-to-r from-indigo-600 to-purple-600 text-white relative">
+    <!-- Particles Background inside hero -->
+    <div id="particles-js" class="absolute inset-0 z-0"></div>
+
+    <div class="max-w-3xl mx-auto px-6 relative z-10" data-aos="fade-up">
+      <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Secure & Fast V2Ray VPN</h2>
+      <p class="text-lg md:text-xl/relaxed text-white/90 mb-8">Privacy, freedom, and blazing speed with modern tunneling technology.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <a href="{% url 'plans' %}#plans" class="inline-flex items-center justify-center rounded-lg bg-white text-indigo-700 px-5 py-3 font-semibold shadow hover:shadow-md hover:bg-gray-100 transition">View Plans</a>
+        <a href="#features" class="inline-flex items-center justify-center rounded-lg border border-white/60 text-white px-5 py-3 font-semibold hover:bg-white/10 transition">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Features -->
+  <section id="features" class="py-20 relative z-10">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-10">Why Tunnel Beauty?</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-white shadow rounded-xl" data-aos="fade-up">
+          <h4 class="font-semibold text-lg mb-2">Blazing Fast</h4>
+          <p>Optimized servers for speed and performance worldwide.</p>
+        </div>
+        <div class="p-6 bg-white shadow rounded-xl" data-aos="fade-up" data-aos-delay="100">
+          <h4 class="font-semibold text-lg mb-2">Secure & Private</h4>
+          <p>Advanced encryption keeps your browsing safe from prying eyes.</p>
+        </div>
+        <div class="p-6 bg-white shadow rounded-xl" data-aos="fade-up" data-aos-delay="200">
+          <h4 class="font-semibold text-lg mb-2">24/7 Support</h4>
+          <p>Our team is always ready to help whenever you need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-20 bg-gray-100 relative z-10">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-10">What Our Users Say</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white shadow rounded-xl p-6" data-aos="fade-up">
+          <p>"Tunnel Beauty made my browsing smooth and safe!"</p>
+          <span class="block mt-4 font-semibold">— Sarah K.</span>
+        </div>
+        <div class="bg-white shadow rounded-xl p-6" data-aos="fade-up" data-aos-delay="100">
+          <p>"Finally a VPN that doesn't slow me down. Perfect for gaming."</p>
+          <span class="block mt-4 font-semibold">— John D.</span>
+        </div>
+        <div class="bg-white shadow rounded-xl p-6" data-aos="fade-up" data-aos-delay="200">
+          <p>"Reliable and affordable. Great support team!"</p>
+          <span class="block mt-4 font-semibold">— Maria L.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 relative z-10">
+    <div class="max-w-4xl mx-auto px-6">
+      <h3 class="text-3xl font-bold mb-10 text-center">Frequently Asked Questions</h3>
+      <div class="space-y-4">
+        <details class="bg-white p-4 rounded-lg shadow" data-aos="fade-up">
+          <summary class="font-semibold cursor-pointer">What is V2Ray?</summary>
+          <p class="mt-2 text-gray-600">V2Ray is a secure tunneling protocol providing privacy and speed for internet browsing.</p>
+        </details>
+        <details class="bg-white p-4 rounded-lg shadow" data-aos="fade-up" data-aos-delay="100">
+          <summary class="font-semibold cursor-pointer">Can I use it on multiple devices?</summary>
+          <p class="mt-2 text-gray-600">Yes, depending on your plan, you can connect multiple devices simultaneously.</p>
+        </details>
+        <details class="bg-white p-4 rounded-lg shadow" data-aos="fade-up" data-aos-delay="200">
+          <summary class="font-semibold cursor-pointer">How do I get started?</summary>
+          <p class="mt-2 text-gray-600">Choose a plan, sign up, and you'll receive configuration details instantly.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="py-20 bg-gray-100 relative z-10">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-6">Get in Touch</h3>
+      <p class="text-gray-600 mb-8">Have questions? Start a conversation with us.</p>
+      <a href="{% url 'contact' %}" class="inline-flex items-center justify-center rounded-lg bg-indigo-600 text-white px-6 py-3 font-semibold shadow hover:bg-indigo-700">Open Contact Form</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-indigo-600 text-white py-6 text-center relative z-10">
+    <p>&copy; 2025 Tunnel Beauty. All rights reserved.</p>
+  </footer>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+  <!-- Particles and Feather Scripts -->
+  <script>
+    feather.replace();
+
+    particlesJS("particles-js", {
+      "particles": {
+        "number": {"value": 120},
+        "color": {"value": "#ffffff"},
+        "shape": {"type": "circle"},
+        "opacity": {"value": 0.5},
+        "size": {"value": 3},
+        "line_linked": {"enable": true, "distance": 120, "color": "#ffffff", "opacity": 0.3, "width": 1},
+        "move": {"enable": true, "speed": 2}
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": {"enable": true, "mode": "repulse"},
+          "onclick": {"enable": true, "mode": "push"}
+        },
+        "modes": {
+          "repulse": {"distance": 150},
+          "push": {"particles_nb": 4}
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
+</body>
+</html>

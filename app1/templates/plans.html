@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2Ray Plans</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    .gradient-bg { background-image: radial-gradient(ellipse at top left, rgba(99,102,241,.15), transparent 40%), radial-gradient(ellipse at bottom right, rgba(168,85,247,.15), transparent 40%); }
+    .plan-card { transition: all 0.3s ease; }
+    .plan-card:hover { transform: translateY(-8px); }
+    .featured-plan { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  </style>
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="min-h-screen gradient-bg text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-b border-white/40 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">
+        <a href="{% url 'home' %}" class="hover:opacity-80">Tunnel Beauty</a>
+      </h1>
+      <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+        <a href="{% url 'plans' %}#plans" class="text-indigo-600 font-semibold">Plans</a>
+        <a href="{% url 'contact' %}" class="hover:text-indigo-600">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Pricing Plans -->
+  <section id="plans" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-4">Choose Your Perfect Plan</h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Get the best V2Ray VPN experience with our carefully crafted plans. All plans include 99.9% uptime guarantee.</p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {% for p in plans %}
+        <a href="{% url 'plan_detail' p.id %}" class="group plan-card block rounded-2xl border border-gray-200 bg-white p-6 shadow-lg hover:shadow-2xl relative overflow-hidden {% if p.is_featured %}featured-plan text-white{% endif %}" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+          {% if p.is_featured %}
+            <span class="absolute top-4 right-4 bg-yellow-300 text-yellow-900 text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">Most Popular</span>
+          {% endif %}
+
+          <div class="text-center mb-6">
+            <h3 class="text-2xl font-bold mb-2 {% if p.is_featured %}text-white{% else %}text-gray-900{% endif %}">{{ p.title }}</h3>
+            <div class="flex items-baseline justify-center gap-2 mb-2">
+              <span class="text-4xl font-extrabold tracking-tight {% if p.is_featured %}text-white{% else %}text-gray-900{% endif %}">{{ p.currency }}{{ p.price }}</span>
+              <span class="text-sm {% if p.is_featured %}text-white/80{% else %}text-gray-500{% endif %}">/ {{ p.duration_months }} mo</span>
+            </div>
+            {% if p.old_price %}
+            <span class="text-sm {% if p.is_featured %}text-white/60{% else %}text-gray-400{% endif %} line-through">{{ p.currency }}{{ p.old_price }}</span>
+            {% endif %}
+          </div>
+
+          <ul class="text-sm {% if p.is_featured %}text-white/90{% else %}text-gray-600{% endif %} space-y-3 mb-6">
+            <li class="flex items-center gap-2">
+              <i data-feather="smartphone" class="w-4 h-4"></i>
+              <span>{{ p.devices }} device{{ p.devices|pluralize }}</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="wifi" class="w-4 h-4"></i>
+              <span>{% if p.bandwidth_gb %}{{ p.bandwidth_gb }} GB Bandwidth{% else %}Unlimited Bandwidth{% endif %}</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="headphones" class="w-4 h-4"></i>
+              <span>{{ p.get_support_level_display }} Support</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="shield" class="w-4 h-4"></i>
+              <span>99.9% Uptime</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="check-circle" class="w-4 h-4"></i>
+              <span>{{ p.situation|yesno:"Available,Unavailable" }}</span>
+            </li>
+          </ul>
+
+          {% if p.description %}
+          <p class="text-sm {% if p.is_featured %}text-white/80{% else %}text-gray-500{% endif %} mb-6 line-clamp-2">{{ p.description|truncatechars:100 }}</p>
+          {% endif %}
+
+          <div class="text-center">
+            <span class="inline-flex items-center gap-2 {% if p.is_featured %}text-white font-semibold{% else %}text-indigo-600 font-medium{% endif %}">
+              View Details <i data-feather="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </a>
+        {% empty %}
+        <div class="col-span-4 text-center py-12">
+          <i data-feather="package" class="w-16 h-16 text-gray-400 mx-auto mb-4"></i>
+          <p class="text-gray-500 text-lg">No plans available at the moment.</p>
+          <p class="text-gray-400">Please check back later or contact us for more information.</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Additional Info -->
+      <div class="mt-16 text-center" data-aos="fade-up">
+        <div class="bg-white/80 backdrop-blur rounded-2xl shadow-lg p-8 max-w-4xl mx-auto">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Why Choose Tunnel Beauty?</h3>
+          <div class="grid md:grid-cols-3 gap-6 text-sm text-gray-600">
+            <div class="flex items-center gap-3">
+              <i data-feather="zap" class="w-5 h-5 text-indigo-600"></i>
+              <span>Lightning Fast Speeds</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-feather="lock" class="w-5 h-5 text-indigo-600"></i>
+              <span>Military-Grade Encryption</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-feather="globe" class="w-5 h-5 text-indigo-600"></i>
+              <span>Global Server Network</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+    feather.replace();
+  </script>
+</body>
+</html>

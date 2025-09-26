@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ plan.title }} - Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    .container { max-width: 800px; }
+  </style>
+  </head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <main class="container mx-auto px-6 py-12">
+    <a href="{% url 'plans' %}" class="inline-flex items-center gap-1 text-indigo-600 hover:underline">← Back to plans</a>
+    <div class="bg-white rounded-2xl shadow p-8 mt-6">
+      <div class="flex items-start justify-between gap-6">
+        <div class="flex-1">
+          <h1 class="text-3xl font-bold mb-2">{{ plan.title }}</h1>
+          <div class="flex items-baseline gap-2 mb-4">
+            <span class="text-3xl font-bold">{{ plan.currency }}{{ plan.price }}</span>
+            <span class="text-sm text-gray-500">/ {{ plan.duration_months }} mo</span>
+            {% if plan.old_price %}
+            <span class="text-sm text-gray-400 line-through">{{ plan.currency }}{{ plan.old_price }}</span>
+            {% endif %}
+          </div>
+          <p class="text-gray-600 mb-2">Status: {{ plan.situation|yesno:"Available,Unavailable" }}</p>
+          <ul class="text-sm text-gray-700 space-y-2 mb-6">
+            <li>✔ {{ plan.devices }} device(s)</li>
+            <li>✔ {% if plan.bandwidth_gb %}{{ plan.bandwidth_gb }} GB Bandwidth{% else %}Unlimited Bandwidth{% endif %}</li>
+            <li>✔ Support: {{ plan.get_support_level_display }}</li>
+          </ul>
+        </div>
+        {% if plan.image %}
+        <div class="w-72 flex-shrink-0">
+          <img src="{{ plan.image.url }}" alt="{{ plan.title }} image" class="rounded-lg w-full h-auto object-cover" />
+        </div>
+        {% endif %}
+      </div>
+      {% if plan.description %}
+      <div class="prose max-w-none mb-6">{{ plan.description|linebreaks }}</div>
+      {% endif %}
+
+      <div class="mt-6 flex items-center justify-between">
+        <a href="{% url 'plans' %}" class="inline-flex items-center justify-center rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">Back</a>
+        <a href="{% url 'plans' %}" class="inline-flex items-center justify-center rounded-lg bg-indigo-600 text-white px-5 py-2.5 font-semibold shadow hover:bg-indigo-700">Choose this plan</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+</body>
+</html>
